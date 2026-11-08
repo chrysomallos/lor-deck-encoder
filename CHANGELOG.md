@@ -6,6 +6,7 @@
 
 - Bump versions of dependency modules and _Yarn_ version.
 - Download the _Data Dragon_ languages in parallel.
+- Generate the HTML page with _hastscript_ instead of string templates, which escapes the inserted values and fixes the unclosed heading. This adds the dependencies _hastscript_, _hast-util-format_ and _hast-util-to-html_.
 - Replace the `postinstall` script with a manual `fill-cache` script, so installing no longer downloads about 50 MB of unused data.
 - Migrate fs module to fs/promises for async file operations and adjust tests.
 - Remove unused development dependency _@babel/plugin-syntax-import-assertions_, which caused a peer dependency warning with _@babel/core_ v8.
