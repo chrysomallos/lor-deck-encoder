@@ -229,36 +229,12 @@ export default class DataDragon {
    */
   async generatePageFromCode(code, language) {
     const {deck, cardTypes, matchedCards, matchedRegions} = await this.fetchData(code, language);
-    return `<html>
-<head>
-<title>${code}</title>
-<style>
-body {
-  background-color: #282828;
-  color: #8A8A8A;
-  font-family: monospace;
-}
-#cards {
-  display:flex;
-  justify-content: space-around;
-  flex-wrap: wrap;
-  align-items: left;
-}
-#cards > div {
-  min-width: 200px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 15px;
-}
-</style>
-</head>
-<body>
-<h1>Deck content<h1>
-<h2>Code</h2>
-<span>${deck.code}</span>
-<h2>Summary</h2>
-<h3>Types</h3>
+    return `<html><head><title>${code}</title><style>
+  body { background-color: #282828; color: #8A8A8A; font-family: monospace; }
+  #cards { display:flex; justify-content: space-around; flex-wrap: wrap; align-items: left; }
+  #cards > div { min-width: 200px; display: flex; flex-direction: column; align-items: center; margin-bottom: 15px; }
+</style></head><body><h1>Deck content<h1><h2>Code</h2><span>${deck.code}</span>
+<h2>Summary</h2><h3>Types</h3>
 ${Object.entries(cardTypes)
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([type, cardCodes]) => `<span>${type}: ${cardCodes.reduce((last, {count}) => last + count, 0)}</span>`)
@@ -267,8 +243,7 @@ ${Object.entries(cardTypes)
 ${Object.entries(matchedRegions)
   .map(([id, region]) => `<div><img src="${region.iconAbsolutePath}" width="30"/><span>${id}: ${region.name}</span></div>`)
   .join('\n')}
-<h2>Cards</h2>
-<div id="cards">
+<h2>Cards</h2><div id="cards">
 ${Object.entries(matchedCards)
   .map(([cardCode, ddCard]) => {
     const card = deck.cards.find(({code}) => code === (ddCard?.cardCode ?? cardCode));
@@ -278,9 +253,7 @@ ${Object.entries(matchedCards)
     }</span></div>`;
   })
   .join('\n')}
-</div>
-</body>
-</html>`;
+</div></body></html>`;
   }
 
   /**
