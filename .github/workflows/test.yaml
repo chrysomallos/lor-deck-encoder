@@ -34,14 +34,20 @@ jobs:
         with:
           cmd: test-ci
 
-      - name: Add coverage summary
-        if: always() && hashFiles('coverage/coverage-final.json') != ''
-        shell: bash
-        run: yarn c8 report --reporter=text-summary >> "$GITHUB_STEP_SUMMARY"
-
       - name: Generate coverage JSON summary
         if: always() && hashFiles('coverage/coverage-final.json') != ''
         run: yarn c8 report --reporter=json-summary
+
+      - name: Add coverage summary
+        if: always() && hashFiles('coverage/coverage-summary.json') != ''
+        shell: bash
+        run: |
+          node -e '
+            const {total} = require("./coverage/coverage-summary.json");
+            const rows = ["statements", "branches", "functions", "lines"].map(m =>
+              `| ${m[0].toUpperCase() + m.slice(1)} | ${total[m].covered} / ${total[m].total} | ${total[m].pct}% |`);
+            console.log(["## Coverage summary", "", "| Metric | Covered | Coverage |", "| --- | ---: | ---: |", ...rows].join("\n"));
+          ' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish PR coverage comment
         if: always() && github.event_name == 'pull_request' && hashFiles('coverage/coverage-final.json') != ''
