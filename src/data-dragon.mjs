@@ -285,12 +285,19 @@ ${Object.entries(matchedCards)
 
   /**
    * Downloads the data dragon data into the target path for all or a specific language.
+   * Languages are downloaded in parallel. Sets that fail to download are skipped and collected in `lastError`.
    * @param {string} targetPath The target path to download the data into.
    * @param {string} [language] The optional language code to download data for. If not provided, all languages will be downloaded.
    * @returns {Promise<void>}
    */
   async download(targetPath, language) {
-    for (const lang of language ? [language] : Object.keys(LANGUAGES)) {
+    const writeJson = async (relativePath, data) => {
+      const fullPath = path.join(targetPath, relativePath);
+      await fs.mkdir(path.dirname(fullPath), {recursive: true});
+      await fs.writeFile(fullPath, stringify(data, {indent: 2, maxLength: 120}));
+    };
+
+    const downloadLanguage = async lang => {
       const corePath = ROOT_PATH_TEMPLATE.replace(/\{(\w+)\}/g, lang.toLocaleLowerCase());
       const {data: coreData, response: coreResponse} = await request(new URL(corePath, this.baseUrl));
       if (process.env.DATA_DRAGON_DEBUG_CACHE === 'true') console.log(`Downloaded core data for language ${lang}:`, coreResponse);
@@ -301,21 +308,19 @@ ${Object.entries(matchedCards)
 
       const setsData = await Promise.allSettled(setPaths.map(setPath => request(new URL(setPath, this.baseUrl))));
 
-      let fullPath = path.join(targetPath, corePath);
-      await fs.mkdir(path.dirname(fullPath), {recursive: true});
-
-      await fs.writeFile(fullPath, stringify(coreData, {indent: 2, maxLength: 120}));
-      for (const [i, {value, reason}] of setsData.entries()) {
-        fullPath = path.join(targetPath, setPaths[i]);
-        await fs.mkdir(path.dirname(fullPath), {recursive: true});
-        await fs.writeFile(
-          fullPath,
-          stringify(value?.data ?? {...reason, name: reason.name, message: reason.toString()}, {
-            indent: 2,
-            maxLength: 120,
-          }),
-        );
+      await writeJson(corePath, coreData);
+      const errors = [];
+      for (const [i, {status, value, reason}] of setsData.entries()) {
+        if (status === 'fulfilled') await writeJson(setPaths[i], value.data);
+        else errors.push(reason);
       }
+      return errors;
+    };
+
+    const errors = (await Promise.all((language ? [language] : Object.keys(LANGUAGES)).map(downloadLanguage))).flat();
+    if (errors.length) {
+      this.lastError = new AggregateError(errors, `Skipped ${errors.length} set(s) that failed to download.`);
+      if (process.env.DATA_DRAGON_DEBUG_CACHE === 'true') console.warn(this.lastError.message, errors.map(String));
     }
   }
 }

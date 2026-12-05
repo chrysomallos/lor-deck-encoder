@@ -161,6 +161,12 @@ Use `yarn cli <code>` to show code output, with `--out-file` you can write addit
 
 Example `yarn cli CEAAECABAIDASDASDISC2OIIAECBGGY4FAWTINZ3AICACAQXDUPCWBABAQGSOKRM --out-file test.hml`.
 
+## Data Dragon cache
+
+Use `yarn fill-cache` to download the complete [Data Dragon](https://developer.riotgames.com/docs/lor#data-dragon) data for all supported languages into the local `./cache` folder (about 50 MB). The library itself does not need this folder, so the download does not run on install; run it only when you want a local copy of the data.
+
+All languages are downloaded in parallel. Sets that cannot be downloaded (for example because the server answers with an error) are skipped. Set `DATA_DRAGON_DEBUG_CACHE=true` to log the skipped sets.
+
 ## Test
 
 To run the test, first check out the project and then execute `yarn install`.
