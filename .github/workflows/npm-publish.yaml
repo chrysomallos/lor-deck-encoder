@@ -49,17 +49,17 @@ jobs:
         run: corepack enable
 
       - name: Install dependencies
-        uses: borales/actions-yarn@v5
+        uses: borales/actions-yarn@v6
         with:
           cmd: install --immutable
 
       - name: Run unit tests
-        uses: borales/actions-yarn@v5
+        uses: borales/actions-yarn@v6
         with:
           cmd: test-ci
 
       - name: Build types
-        uses: borales/actions-yarn@v5
+        uses: borales/actions-yarn@v6
         with:
           cmd: build-types
 
