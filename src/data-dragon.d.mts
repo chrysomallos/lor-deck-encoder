@@ -238,6 +238,7 @@ export default class DataDragon {
   generatePageFromCode(code: string, language?: string): Promise<string>;
   /**
    * Downloads the data dragon data into the target path for all or a specific language.
+   * Languages are downloaded in parallel. Sets that fail to download are skipped and collected in `lastError`.
    * @param {string} targetPath The target path to download the data into.
    * @param {string} [language] The optional language code to download data for. If not provided, all languages will be downloaded.
    * @returns {Promise<void>}

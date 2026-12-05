@@ -60,6 +60,6 @@
     "nano-benchmark": "npx nano-bench-suite ./benchmark/*.mjs",
     "clean-types": "node -e \"const fs = require('node:fs'); for (const f of fs.globSync(['index.d.mts*', 'src/*.d.mts*', 'utils/*.d.mts*'])) fs.rmSync(f)\"",
     "build-types": "yarn clean-types && tsc && eslint --fix index.d.mts \"src/*.d.mts\" \"utils/*.d.mts\" && prettier --write \"**/*.d.mts\"",
-    "postinstall": "node ./fill-cache.mjs"
+    "fill-cache": "node ./fill-cache.mjs"
   }
 }
