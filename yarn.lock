@@ -95,13 +95,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/helper-plugin-utils@npm:^7.29.7":
-  version: 7.29.7
-  resolution: "@babel/helper-plugin-utils@npm:7.29.7"
-  checksum: 10/6d16929fe5c792bbc8e4d67e18d7c1be69d2f18992deaa3d94dc26541fec662e83cbeeaf7553c6867d068eb7aed4e0d5e3e137c1dd4d5bcfa286f8d772f1f457
-  languageName: node
-  linkType: hard
-
 "@babel/helper-string-parser@npm:^8.1.5":
   version: 8.1.5
   resolution: "@babel/helper-string-parser@npm:8.1.5"
@@ -141,17 +134,6 @@ __metadata:
   bin:
     parser: bin/babel-parser.js
   checksum: 10/422ce7fcafa4a70f1949ba7c84df18463884d764c256b5f5e143b53b771c8cf3ebbb035039c36ea0106eca0e0601af08e2598277ad88c86e84ca61aabaef8e4a
-  languageName: node
-  linkType: hard
-
-"@babel/plugin-syntax-import-assertions@npm:7.29.7":
-  version: 7.29.7
-  resolution: "@babel/plugin-syntax-import-assertions@npm:7.29.7"
-  dependencies:
-    "@babel/helper-plugin-utils": "npm:^7.29.7"
-  peerDependencies:
-    "@babel/core": ^7.0.0-0
-  checksum: 10/a7f24858e7e833c2ee25779a355b5eff46e4bc93c98b06bda7ea0fd12faf99c4954e0f71074485512045920432790e0269aa562dd4d2085c3f8660ed1cfde8a1
   languageName: node
   linkType: hard
 
@@ -1768,7 +1750,6 @@ __metadata:
   dependencies:
     "@babel/core": "npm:^8.1.5"
     "@babel/eslint-parser": "npm:^8.1.5"
-    "@babel/plugin-syntax-import-assertions": "npm:7.29.7"
     "@eslint/js": "npm:^10.0.1"
     c8: "npm:^12.0.0"
     camelcase: "npm:^10.0.0"
