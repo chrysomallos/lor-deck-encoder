@@ -12,6 +12,13 @@
 
 - Ensure CTRF report is written.
 
+## Security
+
+- Bump _cross-spawn_ from 7.0.6 to 7.1.2, fixing Windows-only vulnerabilities. It is only used by the development dependencies _eslint_ and _c8_ and is not installed with this module, so the published package is not affected:
+  - [CVE-2026-137199](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical): command injection when spawning batch files.
+  - [CVE-2026-137198](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) (high): argument injection via backslashes before a double quote.
+  - [CVE-2026-137197](https://github.com/advisories/GHSA-w3gc-668g-rf8f) (high): command injection when the command is not a plain program name or path.
+
 ## 3.0.0 - 2026-10-06
 
 ## Changes
