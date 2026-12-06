@@ -6,6 +6,7 @@
 
 - Bump versions of dependency modules.
 - Migrate fs module to fs/promises for async file operations and adjust tests.
+- Remove unused development dependency _@babel/plugin-syntax-import-assertions_, which caused a peer dependency warning with _@babel/core_ v8.
 
 ## Fixes
 
