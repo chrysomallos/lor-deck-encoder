@@ -18,6 +18,9 @@
   - [CVE-2026-137199](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical): command injection when spawning batch files.
   - [CVE-2026-137198](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) (high): argument injection via backslashes before a double quote.
   - [CVE-2026-137197](https://github.com/advisories/GHSA-w3gc-668g-rf8f) (high): command injection when the command is not a plain program name or path.
+- Bump _minimatch_ from 11.0.5 to 11.0.22. It is only used by the development dependencies _eslint_, _mocha_, _c8_ and _ctrf_ and is not installed with this module, so the published package is not affected:
+  - [CVE-2026-140008](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (high): quadratic compile time for long wildcard patterns.
+  - [CVE-2026-140006](https://github.com/advisories/GHSA-c859-jr93-m5j4) (medium): `minimatch.escape()` output matches more or less than the literal input.
 
 ## 3.0.0 - 2026-10-06
 
