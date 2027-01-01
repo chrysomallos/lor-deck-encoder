@@ -4,7 +4,7 @@
 
 ## Changes
 
-- Bump versions of dependency modules.
+- Bump versions of dependency modules and _Yarn_ version.
 - Migrate fs module to fs/promises for async file operations and adjust tests.
 - Remove unused development dependency _@babel/plugin-syntax-import-assertions_, which caused a peer dependency warning with _@babel/core_ v8.
 
@@ -21,6 +21,9 @@
 - Bump _minimatch_ from 11.0.5 to 11.0.22. It is only used by the development dependencies _eslint_, _mocha_, _c8_ and _ctrf_ and is not installed with this module, so the published package is not affected:
   - [CVE-2026-140008](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) (high): quadratic compile time for long wildcard patterns.
   - [CVE-2026-140006](https://github.com/advisories/GHSA-c859-jr93-m5j4) (medium): `minimatch.escape()` output matches more or less than the literal input.
+- Force _glob_ 15.0.21 for all development dependencies and bump _minimatch_ to 11.0.33. Neither is installed with this module, so the published package is not affected:
+  - _glob_: [GHSA-qxr8-q827-836c](https://github.com/advisories/GHSA-qxr8-q827-836c), [GHSA-c2rc-mfgr-7g6v](https://github.com/advisories/GHSA-c2rc-mfgr-7g6v), [GHSA-hp5p-9wvv-f553](https://github.com/advisories/GHSA-hp5p-9wvv-f553), [GHSA-ph72-6qx5-m2gq](https://github.com/advisories/GHSA-ph72-6qx5-m2gq) (medium) and [GHSA-w4g8-mp59-hhc3](https://github.com/advisories/GHSA-w4g8-mp59-hhc3) (low).
+  - _minimatch_: [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr) and [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g) (medium).
 
 ## 3.0.0 - 2026-10-06
 
