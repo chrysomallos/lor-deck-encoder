@@ -99,6 +99,36 @@ describe('[DataDragon] download class tests', function () {
     await dataDragon.download('./data-dragon-test-download');
   });
 
+  it('should warn about skipped sets when DEBUG_CACHE is true', async function () {
+    const previousDebugCache = process.env.DATA_DRAGON_DEBUG_CACHE;
+    const consoleLog = mock.method(console, 'log', () => {});
+    const consoleWarn = mock.method(console, 'warn', () => {});
+    process.env.DATA_DRAGON_DEBUG_CACHE = 'true';
+    requestRejected = new HttpError({statusCode: 404, statusMessage: 'Not Found', url: new URL('http://localhost'), method: 'GET'});
+
+    try {
+      await dataDragon.download('./data-dragon-test-download', 'en_us');
+    } finally {
+      requestRejected = null;
+      consoleLog.mock.restore();
+      consoleWarn.mock.restore();
+      if (previousDebugCache === undefined) delete process.env.DATA_DRAGON_DEBUG_CACHE;
+      else process.env.DATA_DRAGON_DEBUG_CACHE = previousDebugCache;
+    }
+
+    const skipped = coreData.sets.length;
+    assert.equal(dataDragon.lastError.errors.length, skipped);
+    assert.deepEqual(
+      consoleWarn.mock.calls.map(({arguments: args}) => args),
+      [
+        [
+          `Skipped ${skipped} set(s) that failed to download.`,
+          Array(skipped).fill(String(new HttpError({statusCode: 404, statusMessage: 'Not Found', url: new URL('http://localhost'), method: 'GET'}))),
+        ],
+      ],
+    );
+  });
+
   afterEach(function () {
     quibble.reset();
   });
