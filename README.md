@@ -1,13 +1,14 @@
 # lor-deck-encoder - Legends of Runeterra - Deck Encoder
 
-This project is a JavaScript ES6 port of the Legends of Runeterra deck encoder/decoder. Its goal is to stay up-to-date with Riot’s [implementation](https://github.com/RiotGames/LoRDeckCodes), maintain close adherence to the original result schema, and use minimize additional runtime dependencies (excluding testing).
+This project is a JavaScript ES6 port of the Legends of Runeterra deck encoder/decoder. Its goal is to stay up-to-date with Riot’s [implementation](https://github.com/RiotGames/LoRDeckCodes), maintain close adherence to the original result schema, and minimize additional runtime dependencies (excluding testing).
 
 ## Installation
 
-The package require [Node.js](https://nodejs.org/en/) with version 22.x or above, because we using [Object.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/groupBy) and [Map.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/groupBy). Use the package manager [yarn](https://yarnpkg.com/) to install this package.
+The package requires [Node.js](https://nodejs.org/en/) version 26.x or above. It uses [Object.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy) and [Map.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/groupBy). Use the package manager [yarn](https://yarnpkg.com/) to install this package.
 
 Like:
-```
+
+```sh
 yarn add lor-deck-encoder@https://github.com/chrysomallos/lor-deck-encoder.git
 ```
 
@@ -20,7 +21,7 @@ Represents a Legends of Runeterra deck and provides helpers for parsing, encodin
 Parse an encoded deck string and return a `Deck` instance.
 
 - `code`: The Legends of Runeterra deck code string.
-- `skipFormatCheck`: Optional. If true, skips validation of the deck code format.
+- `skipFormatCheck`: Optional, defaults to `true`. If true, skips the check of the deck format number.
 
 ### `static fromCardCodes(codes: string[]): Deck`
 
@@ -50,7 +51,7 @@ The total number of cards in the deck, accounting for each card's count.
 
 ### `version: number`
 
-The maximum supported deck encoding version for the current cards.
+The deck encoding version required by the current cards.
 
 ### `code: string`
 
@@ -60,9 +61,9 @@ The encoded Legends of Runeterra deck code for this deck.
 
 The formatted card list for this deck, where each entry is `code:count`.
 
-### `allCodeAndCount: string[]`
+### `allCodeAndCount: {code: string, count: number}[]`
 
-The list of all card codes with counts encoded as strings.
+The list of all card codes with their counts.
 
 ### `sort(): void`
 
@@ -70,7 +71,7 @@ Sort the cards in place using the deck card comparer.
 
 ### `add(card: Card | string, count?: number): void`
 
-Add a card to the deck.
+Add a card to the deck. Throws a `TypeError` if the deck already contains the card.
 
 - `card`: A `Card` instance or a card code string.
 - `count`: Optional count when adding by code.
@@ -96,6 +97,7 @@ deck = Deck {
       faction: Faction {
         id: 5,
         version: 1,
+        sort: 476,
         code: 'SI',
         name: 'Shadow Isles',
       },
@@ -108,31 +110,36 @@ deck = Deck {
       faction: Faction {
         id: 3,
         version: 1,
+        sort: 361,
         code: 'NX',
         name: 'Noxus',
       },
       count: 1,
     },
   ],
-  allCodeAndCount: [
-    {
-      code: '01SI003',
-      count: 3,
-    },
-    {...},
-    {
-      code: '04NX015',
-      count: 1,
-    },
-  ],
-  code: 'CEBQIAIDAQJRKNADAECQGERPAICAGAQRAIAQCAZYAQAQKFQ4DUXAEAQEAMAQ6AIEAUIQ',
-  list: [
-    '01SI003:3',
-    ...,
-    '04NX015:1',
-  ],
-  version: 1
 }
+*/
+
+// The other properties are getters:
+console.log(deck.size, deck.version); // 40 1
+console.log(deck.code); // CEBQEBADAIIQGAIFAMJC6BABAMCBGFJUAIAQCAZYAQAQKFQ4DUXAEAIEAUIQEBADAEHQ
+/*
+deck.allCodeAndCount = [
+  {
+    code: '01SI003',
+    count: 3,
+  },
+  {...},
+  {
+    code: '04NX015',
+    count: 1,
+  },
+]
+deck.list = [
+  '01SI003:3',
+  ...,
+  '04NX015:1',
+]
 */
 
 console.log(Deck.fromCode('CEAAECABAQJRWHBIFU2DOOYIAEBAMCIMCINCILJZAICACBANE4VCYBABAILR2HRL').list);
@@ -157,9 +164,20 @@ Expected result:
 
 ## Command line
 
-Use `yarn cli <code>` to show code output, with `--out-file` you can write additional deck information from [Data Dragon](https://developer.riotgames.com/docs/lor#data-dragon) into a file (html or json), optional you can change the `--language` (default is `en_us`).
+In a checkout of the project, use `yarn cli --code <code>` to print the deck code and its card list.
 
-Example `yarn cli CEAAECABAIDASDASDISC2OIIAECBGGY4FAWTINZ3AICACAQXDUPCWBABAQGSOKRM --out-file test.hml`.
+- `--cards <cards>`: build the deck from card codes instead, e.g. `--cards '01SI003:1;01SI005:2'`.
+- `--out-file <file path>`: write additional deck information from [Data Dragon](https://developer.riotgames.com/docs/lor#data-dragon) into a file. The file is HTML if the path ends with `.html` or `--style html` is set, otherwise JSON. Use it together with `--code`.
+- `--language <language>`: the language of that information (default is `en_us`).
+- `--out-path <path>`: download the Data Dragon data into a folder, for all languages or the one given with `--language`.
+- `--verify`: decode the code, encode it again and print both for comparison.
+- `--help`: show the available options.
+
+Example:
+
+```sh
+yarn cli --code CEAAECABAIDASDASDISC2OIIAECBGGY4FAWTINZ3AICACAQXDUPCWBABAQGSOKRM --out-file test.html
+```
 
 ## Data Dragon cache
 
@@ -181,4 +199,4 @@ Included code tests:
 
 Copyright (C) 2026 Chrysomallos
 
-licensed under the MIT license. See [LICENSE](./LICENSE.md) for details.
+Licensed under the MIT license. See [LICENSE](./LICENSE.md) for details.

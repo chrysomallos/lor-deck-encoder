@@ -1,6 +1,6 @@
 # Results of benchmark
 
-I've spent some time to increase the performance of this module, and I've used nano-bench 1.3.0 for benchmark and compare code.
+I've spent some time improving the performance of this module, using nano-bench 1.3.0 to benchmark and compare the code.
 In this file you will find the results of the improvements.
 
 Measured with Node.js v26.13.1 on Windows 11 with an Intel Core i9-9900 CPU @ 3.10GHz.
@@ -81,7 +81,7 @@ The difference is statistically significant:
 
 Effect sizes (Cliff's δ): v1–v2 0.98 large, v1–v3 1.00 large, v2–v3 1.00 large
 
-## var int check
+## Var int check
 
 Confidence interval: 95% bootstrap-percentile of the median (1,000 resamples), samples: 100
 Measuring 50ms per sample (~10s per function)
