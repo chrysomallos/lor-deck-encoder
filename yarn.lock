@@ -850,12 +850,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"baseline-browser-mapping@npm:^2.11.45":
-  version: 2.11.46
-  resolution: "baseline-browser-mapping@npm:2.11.46"
+"baseline-browser-mapping@npm:^2.11.46":
+  version: 2.11.47
+  resolution: "baseline-browser-mapping@npm:2.11.47"
   bin:
     baseline-browser-mapping: dist/cli.cjs
-  checksum: 10/d5d991a878605d4c42f8f69de88ce5233e8c1c75688ddc2df2764d31655c0e39ff258a068eb378a16445ea743e43cf9481ca987a57eb72e7302a784c72109c0d
+  checksum: 10/8a60ba1fa47058208f2875958cb5fca73134ba9acaa2c5fd75f2865ea68fc2c563fffa8afd1a578e35e1cb95cf15b78f361c58164a32507bff45239bbce2ab1d
   languageName: node
   linkType: hard
 
@@ -876,17 +876,17 @@ __metadata:
   linkType: hard
 
 "browserslist@npm:^4.24.0":
-  version: 4.30.0
-  resolution: "browserslist@npm:4.30.0"
+  version: 4.30.1
+  resolution: "browserslist@npm:4.30.1"
   dependencies:
-    baseline-browser-mapping: "npm:^2.11.45"
+    baseline-browser-mapping: "npm:^2.11.46"
     caniuse-lite: "npm:^1.0.30001835"
-    electron-to-chromium: "npm:^1.5.513"
-    node-releases: "npm:^2.0.70"
-    update-browserslist-db: "npm:^1.4.0"
+    electron-to-chromium: "npm:^1.5.517"
+    node-releases: "npm:^2.0.72"
+    update-browserslist-db: "npm:^1.4.1"
   bin:
     browserslist: cli.js
-  checksum: 10/6739a26856373dffa4960e9ce0f980b4928d225a4b7cf19537e6b91ed0ea390d7927234419886aecc003fd4350ec1f18280504c244977bd851bf6b58b3aa0e39
+  checksum: 10/60f0270e14f990b9dfd85df0709a2cfb5783888045f0e3f57a77f1a58804e173c9a00858fa26c2dfe3d76acda2d502323c4f14fd0bddbd43c96ea70ddd49ca83
   languageName: node
   linkType: hard
 
@@ -1056,7 +1056,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"electron-to-chromium@npm:^1.5.513":
+"electron-to-chromium@npm:^1.5.517":
   version: 1.5.518
   resolution: "electron-to-chromium@npm:1.5.518"
   checksum: 10/446d5c8e7323c59225f800c78e216314bc1c119f2836bc1d6f28155f309b898f0e7e2ca034323cc1dde855522dc91cc3bbb26c366353443b9118f309a616a465
@@ -1113,8 +1113,8 @@ __metadata:
   linkType: hard
 
 "eslint-plugin-jsdoc@npm:^65.12.2":
-  version: 65.12.2
-  resolution: "eslint-plugin-jsdoc@npm:65.12.2"
+  version: 65.12.3
+  resolution: "eslint-plugin-jsdoc@npm:65.12.3"
   dependencies:
     "@es-joy/escodegen": "npm:^5.0.1"
     "@es-joy/jsdoccomment": "npm:~1.2.13"
@@ -1138,7 +1138,7 @@ __metadata:
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/47c03a4b8618bed2c409bb75ecaa9090a561c340ac85ac2c61df28fca7ecf0d80a26eca4e925cedd429ccf902173c3a11324684b93c33708be76dbdeae69bea1
+  checksum: 10/38523ce58b2e248f40f3a4d96926d6483878c2c023f165ee76025e4861390e0845df32f8f7639dcc9db3fd08836e8bb5fa7adb20af2e19d10b6ae6dba6bf8d87
   languageName: node
   linkType: hard
 
@@ -1482,9 +1482,9 @@ __metadata:
   linkType: hard
 
 "html-entities@npm:^2.6.0":
-  version: 2.6.3
-  resolution: "html-entities@npm:2.6.3"
-  checksum: 10/0b99c1bd8526ddc66ce1a42379bcd1938567ded99d7a8dbdb6e3a92d3fe8a03186c3c42fe26e3d4a5effab29143162605d57ff166eb0e94c0548c7ac6f20dc21
+  version: 2.6.4
+  resolution: "html-entities@npm:2.6.4"
+  checksum: 10/610c6da500dd651572b20c537483f92c4ea7f808eb2975aead608c32b02846706d1f14c8d34c6150bf4320f456399d31f403c2d02611aa334c6ea845c59ce63b
   languageName: node
   linkType: hard
 
@@ -1859,7 +1859,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"node-releases@npm:^2.0.70":
+"node-releases@npm:^2.0.72":
   version: 2.0.72
   resolution: "node-releases@npm:2.0.72"
   checksum: 10/015725cffa5873de7d495ff75e723204dd8ad58181a8eafb35bd9f2d5431fde13d5a36161803f97915a53e58c2d2acc279d59411eaeebd264c15687405ac9bef
@@ -2420,7 +2420,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"update-browserslist-db@npm:^1.4.0":
+"update-browserslist-db@npm:^1.4.1":
   version: 1.4.1
   resolution: "update-browserslist-db@npm:1.4.1"
   dependencies:
