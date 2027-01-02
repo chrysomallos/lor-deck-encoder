@@ -164,10 +164,10 @@ Expected result:
 
 ## Command line
 
-In a checkout of the project, use `yarn cli --code <code>` to print the deck code and its card list.
+In a checkout of the project, use `yarn cli <code>` (or `--code <code>`) to print the deck code and its card list.
 
 - `--cards <cards>`: build the deck from card codes instead, e.g. `--cards '01SI003:1;01SI005:2'`.
-- `--out-file <file path>`: write additional deck information from [Data Dragon](https://developer.riotgames.com/docs/lor#data-dragon) into a file. The file is HTML if the path ends with `.html` or `--style html` is set, otherwise JSON. Use it together with `--code`.
+- `--out-file <file path>`: write additional deck information from [Data Dragon](https://developer.riotgames.com/docs/lor#data-dragon) into a file. The file is HTML if the path ends with `.html` or `--style html` is set, otherwise JSON. It needs a deck code.
 - `--language <language>`: the language of that information (default is `en_us`).
 - `--out-path <path>`: download the Data Dragon data into a folder, for all languages or the one given with `--language`.
 - `--verify`: decode the code, encode it again and print both for comparison.
@@ -176,7 +176,7 @@ In a checkout of the project, use `yarn cli --code <code>` to print the deck cod
 Example:
 
 ```sh
-yarn cli --code CEAAECABAIDASDASDISC2OIIAECBGGY4FAWTINZ3AICACAQXDUPCWBABAQGSOKRM --out-file test.html
+yarn cli CEAAECABAIDASDASDISC2OIIAECBGGY4FAWTINZ3AICACAQXDUPCWBABAQGSOKRM --out-file test.html
 ```
 
 ## Data Dragon cache

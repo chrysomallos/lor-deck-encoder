@@ -13,6 +13,8 @@
 ### Fixes
 
 - Ensure CTRF report is written.
+- Fix the command line ignoring a deck code passed without `--code`. Since _camelcase_ 9 the positional arguments of _minimist_ keep the key `_` instead of being renamed to an empty string.
+- Fix the command line taking a deck code after `--verify` as the value of that flag.
 - Skip _Data Dragon_ sets that fail to download instead of caching the error response. The failures are collected in `lastError`.
 
 ### Security
