@@ -1,18 +1,21 @@
-# lor-deck-codes - Legends of Runeterra - Deck Codes
+# lor-deck-encoder - Legends of Runeterra - Deck Codes
 
 ## 3.0.1 - unreleased
 
-## Changes
+### Changes
 
 - Bump versions of dependency modules and _Yarn_ version.
+- Download the _Data Dragon_ languages in parallel.
+- Replace the `postinstall` script with a manual `fill-cache` script, so installing no longer downloads about 50 MB of unused data.
 - Migrate fs module to fs/promises for async file operations and adjust tests.
 - Remove unused development dependency _@babel/plugin-syntax-import-assertions_, which caused a peer dependency warning with _@babel/core_ v8.
 
-## Fixes
+### Fixes
 
 - Ensure CTRF report is written.
+- Skip _Data Dragon_ sets that fail to download instead of caching the error response. The failures are collected in `lastError`.
 
-## Security
+### Security
 
 - Bump _cross-spawn_ from 7.0.6 to 7.1.2, fixing Windows-only vulnerabilities. It is only used by the development dependencies _eslint_ and _c8_ and is not installed with this module, so the published package is not affected:
   - [CVE-2026-137199](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) (critical): command injection when spawning batch files.
@@ -27,16 +30,16 @@
 
 ## 3.0.0 - 2026-10-06
 
-## Changes
+### Changes
 
 - **(BREAKING)** Upgrade to _Node.js_ v26.x.
 - Bump development dependency modules and _Yarn_ version.
 - Add additional performance logging for `Base32`, `Encoder`, `Shuffle`, and `VarInt` performance tests.
 - Add a node benchmark module to validate performance changes.
 
-## Fixes
+### Fixes
 
-- Add resolution for _yargs_ depended by _c8_ to fix incompatibility with _Node.js_ v26.x.
+- Add resolution for _yargs_, a dependency of _c8_, to fix incompatibility with _Node.js_ v26.x.
 
 ## 2.1.0 - 2026-03-07
 
@@ -68,7 +71,7 @@
 
 ### Fixes
 
-- Fixed an issue that CLI is stuck if the data dragon source is return an error.
+- Fixed an issue where the CLI got stuck if the data dragon source returned an error.
 
 ## 2.0.3 - 2025-01-19
 
@@ -101,7 +104,7 @@
 
 ### Changes
 
-- Additional using group by methods to optimize deck encoder and makes them side effect free.
+- Use group by methods to optimize the deck encoder and make it side effect free.
 
 ## 2.0.0 - 2024-08-17
 
@@ -133,7 +136,7 @@
 ### Fixes
 
 - Fixes wrong version definition for 'Shurima' and 'Mount Targon' faction.
-- Fixed export im index to fit correct style.
+- Fixed export in index to fit correct style.
 - Fixed LICENSE file name and README description.
 
 ### Improvements
