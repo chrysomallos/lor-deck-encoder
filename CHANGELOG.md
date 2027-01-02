@@ -1,6 +1,6 @@
 # lor-deck-encoder - Legends of Runeterra - Deck Codes
 
-## 3.0.1 - unreleased
+## 3.1.0 - 2027-01-02
 
 ### Changes
 
