@@ -6,9 +6,9 @@ import {Deck, DataDragon} from './index.mjs';
 import Base32 from './utils/base32.mjs';
 import {exit} from 'node:process';
 
-const parameters = Object.fromEntries(Object.entries(minimist(process.argv.slice(2))).map(([k, v]) => [camelCase(k), v]));
-let [code] = parameters[''] ?? [];
-code ??= parameters.code;
+const {_: positional, ...options} = minimist(process.argv.slice(2), {boolean: ['help', 'verify']});
+const parameters = Object.fromEntries(Object.entries(options).map(([k, v]) => [camelCase(k), v]));
+const [code = parameters.code] = positional;
 
 const {language, outPath} = parameters;
 if (outPath?.length) {
